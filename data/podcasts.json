@@ -1,0 +1,28 @@
+{
+  "podcasts": [
+    {
+      "title": "How the Valkyries are approaching the 2026 season",
+      "url": "https://www.youtube.com/watch?v=PGw1HPr0KiU",
+      "platform": "YouTube",
+      "show": "",
+      "date": "",
+      "image": "https://i.ytimg.com/vi/PGw1HPr0KiU/maxresdefault.jpg"
+    },
+    {
+      "title": "Valkyries vs Storm Pre-Season Analysis: Kaitlin Chen & Roster Outlook with Jane Kenny | Podhalla",
+      "url": "https://www.youtube.com/watch?v=N0rAV6bZsME&t=1909s",
+      "platform": "YouTube",
+      "show": "Podhalla",
+      "date": "",
+      "image": "https://i.ytimg.com/vi/N0rAV6bZsME/sddefault.jpg"
+    },
+    {
+      "title": "Valkyries offseason moves: Who's in, who's out, and more",
+      "url": "https://podcasts.apple.com/ug/podcast/valkyries-offseason-moves-whos-in-whos-out-and-more/id1842180454?i=1000760125224",
+      "platform": "Apple Podcasts",
+      "show": "Section 415",
+      "date": "2026-04-07",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ec/3e/dd/ec3edd31-2eed-a53d-ebcd-ddca95fa0c3f/mza_1645166050444907523.jpeg/1200x1200ECA.PESS01-60.jpg?imgShow=Podcasts211/v4/5d/75/d7/5d75d7f9-5552-05d4-9649-e6925d5bd3b0/mza_4564282988972976954.jpeg"
+    }
+  ]
+}

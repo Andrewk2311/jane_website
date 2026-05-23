@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jane Kenny — Sports Journalist</title>
+    <meta name="description" content="Sports journalist covering the Golden State Valkyries, Cal and Stanford athletics, Bay FC, and Bay Area sports for The San Francisco Standard.">
+    <meta property="og:title" content="Jane Kenny — Sports Journalist">
+    <meta property="og:description" content="Portfolio of sports journalism by Jane Kenny.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f7f5f0;
+            --bg-secondary: #efece4;
+            --bg-accent: #1e3a5f;
+            --bg-contact: #2a4a6f;
+            --text-primary: #1a1a1a;
+            --text-secondary: #5c5a56;
+            --text-light: #f7f5f0;
+            --accent: #4a2d6e;
+            --accent-gold: #b8941f;
+            --accent-hover: #3d2560;
+            --border-light: rgba(26, 26, 26, 0.12);
+            --font-heading: 'Fraunces', Georgia, serif;
+            --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            --max-width: 1100px;
+            --header-height: 80px;
+            --transition: 0.3s ease;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            overflow-x: hidden;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.25;
+            color: var(--accent);
+        }
+        h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+        h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+        h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        section { padding: 5.5rem 0; }
+        .section-divider { position: relative; }
+        .section-divider::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 1px;
+            background: var(--border-light);
+        }
+        .section-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+        .section-header { text-align: center; margin-bottom: 2.5rem; }
+        .section-header h2 { color: var(--bg-accent); }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            background: rgba(247, 245, 240, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--border-light);
+        }
+        .header-inner {
+            width: 100%;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--bg-accent);
+            transition: color var(--transition);
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            color: var(--accent);
+            letter-spacing: 0.02em;
+        }
+        .nav-contact {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--bg-accent);
+        }
+        .nav-contact:hover { color: var(--accent); }
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all var(--transition);
+        }
+        .mobile-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .mobile-toggle.active span:nth-child(2) { opacity: 0; }
+        .mobile-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition), visibility var(--transition);
+            z-index: 999;
+        }
+        .mobile-menu.active { opacity: 1; visibility: visible; }
+        .mobile-menu a {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            color: var(--accent);
+        }
+
+        /* About */
+        .about {
+            background: var(--bg-secondary);
+            padding-top: calc(var(--header-height) + 3rem);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        .about-image { position: relative; }
+        .about-image img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            background: var(--bg-primary);
+        }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -12px; left: -12px; right: 12px; bottom: 12px;
+            border: 1px solid var(--accent-gold);
+            z-index: -1;
+        }
+        .about-heading { margin-bottom: 1rem; color: var(--bg-accent); }
+        .about-text p {
+            margin-bottom: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .about-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 1.75rem;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border: 1px solid var(--bg-accent);
+            color: var(--bg-accent);
+            transition: all var(--transition);
+            border-radius: 4px;
+        }
+        .btn:hover {
+            background: var(--bg-accent);
+            color: var(--text-light);
+        }
+        .btn-primary {
+            background: var(--bg-accent);
+            color: var(--text-light);
+        }
+        .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+        /* Featured In */
+        .featured-in {
+            background: var(--bg-primary);
+            padding: 2rem 0;
+        }
+        .featured-in-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem 2.5rem;
+            padding: 1.25rem 2rem;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            background: #fff;
+        }
+        .featured-in-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .featured-in-logos {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1.75rem 2.25rem;
+        }
+        .featured-in-logos a {
+            display: flex;
+            align-items: center;
+            opacity: 0.85;
+            transition: opacity var(--transition);
+        }
+        .featured-in-logos a:hover { opacity: 1; }
+        .featured-in-logos img {
+            height: 28px;
+            width: auto;
+            max-width: min(220px, 42vw);
+            object-fit: contain;
+        }
+        .featured-in-logos img.logo-daily-cal { height: 36px; max-width: 180px; }
+        .featured-in-logos img.logo-si { height: 26px; max-width: 48px; }
+        .featured-in-logos img.logo-usab { height: 40px; max-width: 140px; }
+
+        /* Clips */
+        .clips { background: var(--bg-primary); }
+        .clips-intro {
+            text-align: center;
+            max-width: 36rem;
+            margin: 0 auto 2.5rem;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        .clips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .clip-card {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: box-shadow var(--transition), transform var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .clip-card:hover {
+            box-shadow: 0 10px 28px rgba(30, 58, 95, 0.12);
+            transform: translateY(-3px);
+        }
+        .clip-thumb {
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+        .clip-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .clip-card:hover .clip-thumb img {
+            transform: scale(1.04);
+        }
+        .clip-body {
+            padding: 1.1rem 1.25rem 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .clip-pub {
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 0.45rem;
+        }
+        .clip-card h3 {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+            flex: 1;
+        }
+        .clip-meta {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+        .more-work {
+            margin-top: 3.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--border-light);
+        }
+        .more-work h3 {
+            text-align: center;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .more-work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            max-width: 52rem;
+            margin: 0 auto;
+        }
+        .more-work-card {
+            display: block;
+            padding: 1.75rem 2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            transition: all var(--transition);
+        }
+        .more-work-card:hover {
+            border-color: var(--bg-accent);
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(30, 58, 95, 0.08);
+        }
+        .more-work-card strong {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--bg-accent);
+            margin-bottom: 0.5rem;
+        }
+        .more-work-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+        .more-work-card span {
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+        }
+
+        /* Podcasts */
+        .podcasts { background: var(--bg-secondary); }
+        .podcasts-intro {
+            text-align: center;
+            max-width: 36rem;
+            margin: 0 auto 2.5rem;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        .podcasts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .podcast-card {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: box-shadow var(--transition), transform var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .podcast-card:hover {
+            box-shadow: 0 10px 28px rgba(30, 58, 95, 0.12);
+            transform: translateY(-3px);
+        }
+        .podcast-thumb {
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: var(--bg-primary);
+            position: relative;
+        }
+        .podcast-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .podcast-thumb.square img {
+            object-fit: cover;
+        }
+        .podcast-body {
+            padding: 1.1rem 1.25rem 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .podcast-platform {
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 0.45rem;
+        }
+        .podcast-card h3 {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+            flex: 1;
+        }
+        .podcast-meta {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        /* Resume */
+        .resume { background: var(--bg-primary); }
+        .resume-section-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin: 2rem 0 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .resume-section-label:first-child { margin-top: 0; }
+        .resume-entry {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .resume-entry:last-child { border-bottom: none; }
+        .resume-entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+        }
+        .resume-entry-title {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+        .resume-entry-title strong { font-weight: 600; color: var(--bg-accent); }
+        .resume-dates {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .resume-bullets {
+            list-style: disc;
+            margin-left: 1.25rem;
+            color: var(--text-secondary);
+        }
+        .resume-bullets li { margin-bottom: 0.35rem; }
+
+        /* Contact */
+        .contact {
+            background: var(--bg-contact);
+            color: var(--text-light);
+            text-align: center;
+            padding: 4rem 0;
+        }
+        .contact .section-label { color: rgba(255,255,255,0.6); }
+        .contact h2 { color: var(--text-light); margin-bottom: 1.5rem; }
+        .contact-info p {
+            font-size: 1.05rem;
+            margin-bottom: 0.6rem;
+            opacity: 0.92;
+        }
+        .contact-info a {
+            color: var(--text-light);
+            border-bottom: 1px solid rgba(255,255,255,0.35);
+            transition: opacity var(--transition);
+        }
+        .contact-info a:hover { opacity: 0.75; }
+        .social-links {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .social-links a {
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+        .social-links a:hover { opacity: 1; }
+        .contact-note {
+            margin-top: 1.25rem;
+            font-size: 0.8rem;
+            opacity: 0.55;
+            font-style: italic;
+        }
+
+        .footer {
+            background: var(--bg-contact);
+            color: var(--text-light);
+            padding: 1.25rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+        .footer p { font-size: 0.8rem; opacity: 0.5; }
+
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .about-image { max-width: 360px; margin: 0 auto; }
+            .clips-grid { grid-template-columns: 1fr; }
+            .podcasts-grid { grid-template-columns: 1fr; }
+            .more-work-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 1024px) {
+            .clips-grid { grid-template-columns: repeat(2, 1fr); }
+            .podcasts-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            :root { --header-height: 64px; }
+            section { padding: 4rem 0; }
+            .nav-links, .nav-contact { display: none; }
+            .mobile-toggle { display: flex; }
+            .logo { position: static; transform: none; font-size: 1.15rem; }
+            .header-inner { justify-content: space-between; }
+            .resume-entry-header { flex-direction: column; gap: 0.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="header-inner">
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#clips">Clips</a></li>
+                <li><a href="#podcasts">Podcasts</a></li>
+                <li><a href="#resume">Resume</a></li>
+            </ul>
+            <a href="#" class="logo">Jane Kenny</a>
+            <a href="#contact" class="nav-contact">Contact</a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+        <a href="#about" data-close-menu>About</a>
+        <a href="#clips" data-close-menu>Clips</a>
+        <a href="#podcasts" data-close-menu>Podcasts</a>
+        <a href="#resume" data-close-menu>Resume</a>
+        <a href="#contact" data-close-menu>Contact</a>
+    </nav>
+
+    <main>
+        <section class="about section-divider" id="about">
+            <div class="container">
+                <p class="section-label">About</p>
+                <div class="about-grid">
+                    <div class="about-image">
+                        <img src="assets/placeholder-headshot.svg" alt="Jane Kenny">
+                    </div>
+                    <div class="about-content">
+                        <h2 class="about-heading">Hi, I'm Jane</h2>
+                        <div class="about-text">
+                            <p>I'm a sports journalist based in the San Francisco Bay Area, covering the Golden State Valkyries, Cal and Stanford athletics, Bay FC, and the stories shaping women's sports in the region and beyond.</p>
+                            <p>Since graduating from UC Berkeley with degrees in Media Studies and Sociology and a minor in Journalism, I've reported for <a href="https://sfstandard.com/author/jane-kenny/" target="_blank" rel="noopener">The San Francisco Standard</a>, spent four years at <a href="https://www.dailycal.org/users/profile/jane%20kenny/" target="_blank" rel="noopener">The Daily Californian</a> covering Cal football and basketball, and write as a beat reporter for the USA Basketball Writing Program — including coverage of the USA Women's Olympic National Team at Paris 2024.</p>
+                            <p>I'm energized by the transformative moment in women's sports, especially as a new WNBA franchise takes root in the Bay — and I'm always looking for stories that put athletes and communities at the center.</p>
+                        </div>
+                        <div class="about-buttons">
+                            <a href="https://www.linkedin.com/in/jane-kenny-583978227/" class="btn btn-primary" target="_blank" rel="noopener">LinkedIn</a>
+                            <a href="#resume" class="btn">View Resume</a>
+                            <a href="https://sfstandard.com/author/jane-kenny/" class="btn" target="_blank" rel="noopener">Latest at SF Standard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-in" id="featured-in" aria-label="Publications">
+            <div class="container">
+                <div class="featured-in-inner">
+                    <span class="featured-in-label">Featured In</span>
+                    <div class="featured-in-logos">
+                        <a href="https://sfstandard.com/author/jane-kenny/" target="_blank" rel="noopener" title="The San Francisco Standard">
+                            <img src="assets/publications/sf-standard.svg" alt="The San Francisco Standard">
+                        </a>
+                        <a href="https://www.dailycal.org/users/profile/jane%20kenny/" target="_blank" rel="noopener" title="The Daily Californian">
+                            <img src="assets/publications/daily-californian.jpg" alt="The Daily Californian" class="logo-daily-cal">
+                        </a>
+                        <a href="https://www.si.com/" target="_blank" rel="noopener" title="Sports Illustrated">
+                            <img src="assets/publications/si.svg" alt="SI" class="logo-si">
+                        </a>
+                        <a href="https://www.usab.com/" target="_blank" rel="noopener" title="USA Basketball">
+                            <img src="assets/publications/usa-basketball.svg" alt="USA Basketball" class="logo-usab">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="clips section-divider" id="clips">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Clips</p>
+                    <h2>Writing Samples</h2>
+                </div>
+                <p class="clips-intro">Selected work from <strong>The San Francisco Standard</strong>, <strong>USA Basketball</strong>, and more — Cal and Stanford football, Bay FC, the Sharks, the Valkyries, and beyond. Browse the full archives below.</p>
+                <div class="clips-grid" id="clipsGrid"></div>
+                <div class="more-work">
+                    <h3>More work</h3>
+                    <div class="more-work-grid" id="moreWorkGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="podcasts section-divider" id="podcasts">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Podcasts</p>
+                    <h2>Appearances</h2>
+                </div>
+                <p class="podcasts-intro">Conversations on the Valkyries, Bay Area sports, and the stories behind the coverage.</p>
+                <div class="podcasts-grid" id="podcastsGrid"></div>
+            </div>
+        </section>
+
+        <section class="resume section-divider" id="resume">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Resume</p>
+                    <h2>Experience</h2>
+                </div>
+                <div id="resumeContent"></div>
+            </div>
+        </section>
+    </main>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <p class="section-label">Get In Touch</p>
+            <h2>Contact</h2>
+            <div class="contact-info">
+                <p>Email: <a href="mailto:jane@example.com">jane@example.com</a></p>
+                <p>Phone: <a href="tel:+14252414275">425-241-4275</a></p>
+            </div>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/jane-kenny-583978227/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://twitter.com/" target="_blank" rel="noopener">X / Twitter</a>
+            </div>
+            <p class="contact-note">Update email, phone, and social links before publishing.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Jane Kenny. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const FALLBACK_DATA = {
+            featuredClips: [
+                { title: "The $1 billion bet: The Bay Area is at the cutting edge of a women's sports boom", url: "https://sfstandard.com/2026/05/07/golden-state-valkyries-valuation-bay-area", date: "2026-05-07", image: "", category: "Women's Sports", publication: "The San Francisco Standard" },
+                { title: "Behind the scenes with Tosh Lupoi: Why Cal's new football coach was made for this job", url: "https://sfstandard.com/2026/04/19/scenes-tosh-lupoi-cal-s-new-football-coach-made-job", date: "2026-04-19", image: "", category: "Cal Football", publication: "The San Francisco Standard" },
+                { title: "Sue Bird Ready to Continue USA Basketball Legacy", url: "https://www.usab.com/news/2025/05/sue-bird-ready-to-continue-usa-basketball-legacy", date: "2025-05-08", image: "", category: "USA Basketball", publication: "USA Basketball" }
+            ],
+            moreWork: {
+                sfStandard: { label: "The San Francisco Standard", url: "https://sfstandard.com/author/jane-kenny/", description: "Latest Valkyries coverage and Bay Area sports" },
+                dailyCal: { label: "The Daily Californian", url: "https://www.dailycal.org/users/profile/jane%20kenny/", description: "80+ stories on Cal football and basketball" }
+            }
+        };
+
+        const FALLBACK_EXPERIENCE = {"sections":[{"label":"Experience","entries":[{"organization":"The San Francisco Standard","role":"Freelance Sports Reporter","location":"San Francisco Bay Area","dates":"May 2025 – Present","bullets":["Covering the Golden State Valkyries and Bay Area sports."]}]}]};
+
+        function formatDate(iso) {
+            if (!iso) return '';
+            const d = new Date(iso + 'T12:00:00');
+            if (isNaN(d)) return iso;
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function publicationLabel(pub) {
+            if (!pub) return 'SF Standard';
+            if (pub.includes('USA Basketball')) return 'USA Basketball';
+            if (pub.includes('Daily Californian')) return 'Daily Cal';
+            return 'SF Standard';
+        }
+
+        function renderClips(featuredClips) {
+            const grid = document.getElementById('clipsGrid');
+            const clips = featuredClips.slice(0, 12);
+
+            grid.innerHTML = clips.map(a => `
+                <a class="clip-card" href="${a.url}" target="_blank" rel="noopener">
+                    <div class="clip-thumb">
+                        ${a.image
+                            ? `<img src="${a.image}" alt="" loading="lazy">`
+                            : `<div style="width:100%;height:100%;background:var(--bg-secondary)"></div>`}
+                    </div>
+                    <div class="clip-body">
+                        <p class="clip-pub">${escapeHtml(publicationLabel(a.publication))}</p>
+                        <h3>${escapeHtml(a.title)}</h3>
+                        <p class="clip-meta">${formatDate(a.date)}${a.category ? ' · ' + escapeHtml(a.category) : ''}</p>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        const FALLBACK_PODCASTS = {"podcasts":[
+            {"title":"How the Valkyries are approaching the 2026 season","url":"https://www.youtube.com/watch?v=PGw1HPr0KiU","platform":"YouTube","show":"","date":"","image":"https://i.ytimg.com/vi/PGw1HPr0KiU/hqdefault.jpg"},
+            {"title":"Valkyries vs Storm Pre-Season Analysis with Jane Kenny | Podhalla","url":"https://www.youtube.com/watch?v=N0rAV6bZsME&t=1909s","platform":"YouTube","show":"Podhalla","date":"","image":"https://i.ytimg.com/vi/N0rAV6bZsME/sddefault.jpg"},
+            {"title":"Valkyries offseason moves: Who's in, who's out, and more","url":"https://podcasts.apple.com/ug/podcast/valkyries-offseason-moves-whos-in-whos-out-and-more/id1842180454?i=1000760125224","platform":"Apple Podcasts","show":"Section 415","date":"2026-04-07","image":""}
+        ]};
+
+        function podcastThumbImg(image) {
+            if (!image) {
+                return `<div style="width:100%;height:100%;background:var(--bg-primary)"></div>`;
+            }
+            const fallback = image.replace('maxresdefault', 'hqdefault');
+            return `<img src="${image}" alt="" loading="lazy" data-fallback="${fallback}" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback)this.src=this.dataset.fallback">`;
+        }
+
+        function renderPodcasts(podcasts) {
+            const grid = document.getElementById('podcastsGrid');
+            grid.innerHTML = podcasts.map(p => {
+                const meta = [
+                    p.show ? escapeHtml(p.show) : '',
+                    formatDate(p.date),
+                    p.platform === 'Apple Podcasts' ? '24 min' : ''
+                ].filter(Boolean).join(' · ');
+                return `
+                <a class="podcast-card" href="${p.url}" target="_blank" rel="noopener">
+                    <div class="podcast-thumb${p.platform === 'Apple Podcasts' ? ' square' : ''}">
+                        ${podcastThumbImg(p.image)}
+                    </div>
+                    <div class="podcast-body">
+                        <p class="podcast-platform">${escapeHtml(p.platform)}</p>
+                        <h3>${escapeHtml(p.title)}</h3>
+                        ${meta ? `<p class="podcast-meta">${meta}</p>` : ''}
+                    </div>
+                </a>`;
+            }).join('');
+        }
+
+        function renderMoreWork(moreWork) {
+            const grid = document.getElementById('moreWorkGrid');
+            const cards = [moreWork.sfStandard, moreWork.dailyCal].filter(Boolean);
+            grid.innerHTML = cards.map(c => `
+                <a class="more-work-card" href="${c.url}" target="_blank" rel="noopener">
+                    <strong>${escapeHtml(c.label)}</strong>
+                    <p>${escapeHtml(c.description)}</p>
+                    <span>View all stories →</span>
+                </a>
+            `).join('');
+        }
+
+        function escapeHtml(s) {
+            const d = document.createElement('div');
+            d.textContent = s;
+            return d.innerHTML;
+        }
+
+        function renderResume(data) {
+            const el = document.getElementById('resumeContent');
+            el.innerHTML = data.sections.map(sec => `
+                <h3 class="resume-section-label">${escapeHtml(sec.label)}</h3>
+                ${sec.entries.map(e => `
+                    <article class="resume-entry">
+                        <div class="resume-entry-header">
+                            <p class="resume-entry-title">
+                                <strong>${escapeHtml(e.organization)}</strong> · ${escapeHtml(e.role)} · ${escapeHtml(e.location)}
+                            </p>
+                            <span class="resume-dates">${escapeHtml(e.dates)}</span>
+                        </div>
+                        ${e.bullets && e.bullets.length ? `<ul class="resume-bullets">${e.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+                    </article>
+                `).join('')}
+            `).join('');
+        }
+
+        async function init() {
+            let artData = FALLBACK_DATA;
+            try {
+                const artRes = await fetch('data/articles.json');
+                artData = await artRes.json();
+            } catch { /* use fallback */ }
+
+            let clips = artData.featuredClips || artData.articles?.filter(a =>
+                a.publication === 'The San Francisco Standard'
+            ).slice(0, 12) || FALLBACK_DATA.featuredClips;
+
+            renderClips(clips);
+            renderMoreWork(artData.moreWork || FALLBACK_DATA.moreWork);
+
+            try {
+                const podRes = await fetch('data/podcasts.json');
+                renderPodcasts((await podRes.json()).podcasts || []);
+            } catch {
+                renderPodcasts(FALLBACK_PODCASTS.podcasts);
+            }
+
+            try {
+                const expRes = await fetch('data/experience.json');
+                renderResume(await expRes.json());
+            } catch {
+                renderResume(FALLBACK_EXPERIENCE);
+            }
+        }
+
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+        mobileMenu.querySelectorAll('[data-close-menu]').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        init();
+    </script>
+</body>
+</html>

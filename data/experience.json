@@ -1,0 +1,49 @@
+{
+  "sections": [
+    {
+      "label": "Experience",
+      "entries": [
+        {
+          "organization": "The San Francisco Standard",
+          "role": "Freelance Sports Reporter",
+          "location": "San Francisco Bay Area",
+          "dates": "May 2025 – Present",
+          "bullets": [
+            "Covering the Golden State Valkyries in their inaugural WNBA season and broader Bay Area sports stories.",
+            "Reporting on Cal and Stanford athletics, Bay FC, and women's sports across the region."
+          ]
+        },
+        {
+          "organization": "USA Basketball Writing Program",
+          "role": "Beat Writer",
+          "location": "Remote",
+          "dates": "February 2024 – Present",
+          "bullets": [
+            "Covering USA Women's and Men's 5x5 and 3x3 national teams.",
+            "Contributed to coverage of the USA Women's Olympic National Team at the Paris 2024 Olympic Games."
+          ]
+        },
+        {
+          "organization": "The Daily Californian",
+          "role": "Deputy Sports Editor",
+          "location": "Berkeley, CA",
+          "dates": "August 2023 – January 2024",
+          "bullets": [
+            "Oversaw a sports department of 40+ writers; managed publish schedules, recruiting, and coordination with photographers.",
+            "Partnered with Cal Athletics Sports Information Directors to expand coverage of 30 Division I teams."
+          ]
+        },
+        {
+          "organization": "The Daily Californian",
+          "role": "Sports Writer & Reporter",
+          "location": "Berkeley, CA",
+          "dates": "September 2021 – May 2025",
+          "bullets": [
+            "Reported on Cal football and basketball with game previews, recaps, features, and on-deadline analysis.",
+            "Built relationships with players, coaches, and athletic department staff for regular interview access."
+          ]
+        }
+      ]
+    }
+  ]
+}
